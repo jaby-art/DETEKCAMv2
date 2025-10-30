@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Detekcam App Redirect</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <!-- Immediate meta-refresh fallback in case JS is blocked -->
+  <meta http-equiv="refresh" content="3; url=https://detekcam.com">
+
+  <script>
+    (function () {
+      var ua = (navigator.userAgent || navigator.vendor || window.opera || "").toLowerCase();
+
+      // iOS detection that also covers iPadOS 13+ which reports as "Macintosh"
+      var isIOS =
+        /iphone|ipod|ipad/.test(ua) ||
+        (ua.includes("macintosh") && "ontouchend" in document);
+
+      var isAndroid = ua.includes("android");
+
+      // ⬇️ REPLACE THESE THREE URLs with your real links
+      var ANDROID_URL = "https://play.google.com/store/apps/details?id=YOUR_ANDROID_PACKAGE";
+      var IOS_URL     = "https://apps.apple.com/app/idYOUR_APPLE_ID";
+      var FALLBACK    = "https://detekcam.com";
+
+      var target = FALLBACK;
+      if (isAndroid) target = ANDROID_URL;
+      else if (isIOS) target = IOS_URL;
+
+      // Redirect ASAP; replace() avoids back button loop
+      window.location.replace(target);
+    })();
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=https://detekcam.com">
+  </noscript>
+</head>
+<body>
+  Redirecting…
+  <p>If nothing happens, <a href="https://detekcam.com">tap here</a>.</p>
+</body>
+</html>
